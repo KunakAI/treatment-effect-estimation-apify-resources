@@ -1,0 +1,5 @@
+# Streamlit app (Streamlit Community Cloud reads this file)
+streamlit==1.68.0
+apify-client==3.6.0
+pandas==3.1.2
+altair==6.3.0
