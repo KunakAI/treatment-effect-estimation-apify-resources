@@ -31,9 +31,7 @@ credit covers small analyses.
 
 A **treatment** is anything you do to some units and not to others: a drug, a discount email, a new
 checkout flow, a training program for store staff. Its **effect** on one unit is the difference between the
-outcome the unit had and the outcome it would have had otherwise. You never see both for the same unit: a
-patient either took the drug or did not. This is why effects have to be estimated from groups of units (the
-[potential outcomes](https://en.wikipedia.org/wiki/Rubin_causal_model) framework).
+outcome the unit had and the outcome it would have had otherwise. You never see both for the same unit: a patient either took the drug or did not, and the outcome of the path not taken is unobservable. This is the [**fundamental problem of causal inference**](https://en.wikipedia.org/wiki/Rubin_causal_model#The_fundamental_problem_of_causal_inference) ([Holland, 1986](https://www.jstor.org/stable/2289064)), and it is why effects have to be estimated from groups of units, comparing treated units with similar untreated ones (the [potential outcomes](https://en.wikipedia.org/wiki/Rubin_causal_model) framework).
 
 The **average treatment effect (ATE)** is the average of those individual effects: the mean outcome if
 everyone were treated minus the mean outcome if no one were. It answers the question behind most decisions:
@@ -46,9 +44,7 @@ everyone were treated minus the mean outcome if no one were. It answers the ques
 - **Operations and policy:** did stores whose staff got training sell more, given that the stores chosen for
   training were larger to begin with?
 
-The ATE comes with a **confidence interval**, the range of effects that are compatible with the data. If the
-interval excludes 0, the data is hard to explain without an effect. If it includes 0, you cannot rule out that
-the treatment did nothing.
+The ATE comes with a **confidence interval**: the range where the true effect probably lies. If the whole range is above 0, or the whole range is below 0, the treatment most likely had an effect in that direction. If the range includes 0, the data cannot tell the effect apart from no effect at all.
 
 **Why not just compare the two group averages?** Because the groups often differed before the treatment. If
 older patients are more likely to get a treatment and also more likely to have worse outcomes, the treated
