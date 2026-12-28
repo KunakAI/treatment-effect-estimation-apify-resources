@@ -23,9 +23,37 @@ This repo holds the sample data and ready-to-run examples. It is not the Actor's
 | 🖥️ | [`app/streamlit_app.py`](app/streamlit_app.py): a point-and-click web app | `streamlit run app/streamlit_app.py` |
 | 📄 | [`samples/sample_small.csv`](samples/sample_small.csv): 500 synthetic patients with a known effect | Prefill of the Actor |
 
-Everything uses your own [Apify account](https://console.apify.com/sign-up) and API token
-(Console → Settings → API & Integrations). Runs are billed to that account; the free plan's monthly
+Everything uses your own [Apify account](https://console.apify.com/sign-up) and
+[API token](#get-your-apify-api-token). Runs are billed to that account; the free plan's monthly
 credit covers small analyses.
+
+### Get your Apify API token
+
+A new Apify account has no API token, so create one before your first run:
+
+1. [Sign up](https://console.apify.com/sign-up) for a free Apify account, or sign in.
+2. In Apify Console, go to [**Settings → API & Integrations**](https://console.apify.com/settings/integrations).
+3. In **Personal API tokens**, select **Create a new token**.
+4. Give it a name that says where you will use it (for example, `treatment-effect-notebook`) and
+   choose an expiration. The default is 90 days; after that, the token stops working and you
+   create a new one.
+5. Select **Create**, then copy the token. **Apify shows it only once**: store it in a password
+   manager. If you lose it, rotate the token or create a new one.
+
+Then pass it to the resource you use:
+
+| Resource | Where the token goes |
+|---|---|
+| Notebook | In Colab, a secret named `APIFY_TOKEN` (key icon in the left panel). Elsewhere, the `APIFY_TOKEN` environment variable, or paste it when asked |
+| LangChain agent | The `APIFY_TOKEN` environment variable |
+| MCP clients | The `Authorization: Bearer <APIFY_TOKEN>` header |
+| Streamlit app | The **Apify API token** field in the sidebar |
+
+Treat the token like a password. It can run Actors and read the data in your account, and runs made
+with it are billed to you. Don't paste it into code you share or commit it to a repository. If it
+leaks, rotate it on the same Console page. To limit what a token can do, see
+[API tokens with limited permissions](https://docs.apify.com/account/api-tokens/limited-permissions).
+More details: [API tokens](https://docs.apify.com/account/api-tokens) in the Apify docs.
 
 ## What is a treatment effect, and why estimate it?
 
