@@ -3,3 +3,7 @@ __pycache__/
 .ipynb_checkpoints/
 .streamlit/secrets.toml
 .DS_Store
+
+# IDE and Anaconda
+.idea/
+anaconda_projects/
