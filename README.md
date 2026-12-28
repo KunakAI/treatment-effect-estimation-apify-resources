@@ -44,7 +44,7 @@ everyone were treated minus the mean outcome if no one were. It answers the ques
 - **Operations and policy:** did stores whose staff got training sell more, given that the stores chosen for
   training were larger to begin with?
 
-The ATE comes with a **confidence interval**: the range where the true effect probably lies. If the whole range is above 0, or the whole range is below 0, the treatment most likely had an effect in that direction. If the range includes 0, the data cannot tell the effect apart from no effect at all.
+The ATE comes with a **confidence interval**: a range of plausible values for the effect, calculated so that 95% of intervals built this way contain the true effect. If the whole range is above 0, or the whole range is below 0, the treatment most likely had an effect in that direction. If the range includes 0, the data cannot tell the effect apart from no effect at all.
 
 **Why not just compare the two group averages?** Because the groups often differed before the treatment. If
 older patients are more likely to get a treatment and also more likely to have worse outcomes, the treated
