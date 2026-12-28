@@ -3,12 +3,16 @@
 Examples for the [**Treatment Effect Estimator**](https://apify.com/kunakai/treatment-effect-estimator)
 Actor on Apify Store. It answers *how much did a treatment change an outcome?* from a CSV:
 
-- the **average treatment effect (ATE)** with a confidence interval, adjusted for differences between
-  treated and control units (doubly robust AIPW estimator with cross-fitting), and
-- the **individual effect (CATE)** of every row, to see who benefits more.
+- the **[average treatment effect (ATE)](#glossary)** with a [confidence interval](#glossary), adjusted for
+  differences between treated and control units (doubly robust [AIPW](#glossary) estimator with
+  cross-fitting), and
+- the **[individual effect (CATE)](#glossary)** of every row, to see who benefits more.
 
-It works for A/B tests and randomized trials, and for observational studies when the data includes the
-variables that drove who got treated. Typical uses are uplift modeling and health outcomes research.
+It works for [A/B tests and randomized trials](#glossary), and for [observational studies](#glossary) when
+the data includes the variables that drove who got treated. Typical uses are [uplift modeling](#glossary)
+and health outcomes research. New to these terms? See
+[What is a treatment effect, and why estimate it?](#what-is-a-treatment-effect-and-why-estimate-it) and the
+[Glossary](#glossary).
 
 This repo holds the sample data and ready-to-run examples. It is not the Actor's source code.
 
@@ -23,9 +27,45 @@ Everything uses your own [Apify account](https://console.apify.com/sign-up) and 
 (Console → Settings → API & Integrations). Runs are billed to that account; the free plan's monthly
 credit covers small analyses.
 
+## What is a treatment effect, and why estimate it?
+
+A **treatment** is anything you do to some units and not to others: a drug, a discount email, a new
+checkout flow, a training program for store staff. Its **effect** on one unit is the difference between the
+outcome the unit had and the outcome it would have had otherwise. You never see both for the same unit: a
+patient either took the drug or did not. This is why effects have to be estimated from groups of units (the
+[potential outcomes](https://en.wikipedia.org/wiki/Rubin_causal_model) framework).
+
+The **average treatment effect (ATE)** is the average of those individual effects: the mean outcome if
+everyone were treated minus the mean outcome if no one were. It answers the question behind most decisions:
+
+- **Marketing:** did the campaign raise conversions, and by how much? An ATE of +2 percentage points on a
+  list of 100,000 customers means about 2,000 extra conversions, which you can weigh against the campaign's
+  cost.
+- **Health:** did patients in a care program have fewer readmissions than they would have had without it?
+- **Product:** did the new onboarding raise revenue per user, or is the A/B test difference just noise?
+- **Operations and policy:** did stores whose staff got training sell more, given that the stores chosen for
+  training were larger to begin with?
+
+The ATE comes with a **confidence interval**, the range of effects that are compatible with the data. If the
+interval excludes 0, the data is hard to explain without an effect. If it includes 0, you cannot rule out that
+the treatment did nothing.
+
+**Why not just compare the two group averages?** Because the groups often differed before the treatment. If
+older patients are more likely to get a treatment and also more likely to have worse outcomes, the treated
+group looks worse even when the treatment helps. This is **[confounding](https://en.wikipedia.org/wiki/Confounding)**.
+In the [sample data](#sample-data), the naive comparison says the treatment raises the symptom score by 2.14
+points (harmful), and the adjusted ATE says it lowers it by 2.60 (helpful). The Actor adjusts for the
+covariates you choose. In a randomized A/B test there is no confounding by design, and adjusting for
+covariates usually makes the estimate more precise.
+
+The **conditional average treatment effect (CATE)** is the expected effect for units with given
+characteristics, such as patients aged 70 with a high baseline score. The Actor estimates it for every row, so
+you can see who benefits more, who benefits less and who may be harmed. In marketing this is **uplift
+modeling**: target the customers whose behavior the campaign changes, not those who would buy anyway.
+
 ## Use it from an AI agent (MCP)
 
-The Actor is a tool on Apify's hosted MCP server. Any MCP client (Claude, Cursor, VS Code, your own
+The Actor is a tool on Apify's hosted [MCP](#glossary) server. Any MCP client (Claude, Cursor, VS Code, your own
 agent) can run it and read the results:
 
 ```json
@@ -116,6 +156,29 @@ treatment does not change another's outcome. In a randomized A/B test the first 
 
 Remove names and other direct identifiers before uploading data; you are responsible for having a legal
 basis to process it. Results are statistical estimates, not medical, financial or legal advice.
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| **Treatment / control** | The treated units got the intervention (drug, campaign, feature); the control units did not. In the CSV, 1 = treated and 0 = control. |
+| **Outcome** | What you measure after the treatment: a symptom score, a purchase, revenue, a readmission. |
+| **Covariates** | Characteristics measured *before* the treatment, such as age, sex or a baseline value. The Actor uses them to compare like with like. |
+| **[ATE](https://en.wikipedia.org/wiki/Average_treatment_effect)** (average treatment effect) | Mean outcome if every unit were treated minus mean outcome if none were. |
+| **[CATE](https://en.wikipedia.org/wiki/Average_treatment_effect#Heterogenous_treatment_effects)** (conditional average treatment effect) | The average effect for units with given covariate values. The Actor reports it per row as the individual effect. |
+| **[Confidence interval](https://en.wikipedia.org/wiki/Confidence_interval)** | Range of effects compatible with the data at the chosen confidence level (95% by default). |
+| **[Confounding](https://en.wikipedia.org/wiki/Confounding)** | A factor that affects both who gets treated and the outcome, which biases a naive comparison. |
+| **[Randomized trial](https://en.wikipedia.org/wiki/Randomized_controlled_trial) / [A/B test](https://en.wikipedia.org/wiki/A/B_testing)** | A study where chance decides who is treated, so there is no confounding by design. |
+| **[Observational study](https://en.wikipedia.org/wiki/Observational_study)** | Data where treatment was not assigned by chance, such as medical records or past campaigns. |
+| **[Propensity score](https://en.wikipedia.org/wiki/Propensity_score_matching)** | The probability that a unit is treated, given its covariates. |
+| **[AIPW](https://en.wikipedia.org/wiki/Inverse_probability_weighting#Augmented_inverse_probability_weighted_estimator_%28AIPWE%29)** (augmented inverse probability weighting) | A *doubly robust* estimator of the ATE that combines an outcome model with the propensity score. |
+| **[Cross-fitting](https://arxiv.org/abs/1608.00060)** | Each row is predicted by models trained on the other rows, which avoids overfitting bias. |
+| **[T-learner and S-learner](https://arxiv.org/abs/1706.03461)** | Ways to estimate the CATE with machine learning: two outcome models, one per group (T), or a single model with the treatment as a feature (S). |
+| **[Uplift modeling](https://en.wikipedia.org/wiki/Uplift_modelling)** | Using the CATE to target the units whose outcome the treatment changes the most. |
+| **[MCP](https://modelcontextprotocol.io)** (Model Context Protocol) | An open standard that lets AI agents discover and call external tools, such as this Actor. |
+
+For a free, in-depth introduction, see [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) by
+Hernán and Robins.
 
 ## License
 
