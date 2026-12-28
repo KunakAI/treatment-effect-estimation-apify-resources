@@ -20,7 +20,7 @@ This repo holds the sample data and ready-to-run examples. It is not the Actor's
 |---|---|---|
 | 📓 | [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb): call the Actor from Python, compare the naive and adjusted effect, plot individual effects, analyze your own CSV | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/KunakAI/treatment-effect-estimation-apify-resources/blob/main/notebooks/quickstart.ipynb) |
 | 🤖 | [`agent/langchain_agent.py`](agent/langchain_agent.py): a LangChain agent with Claude that uses the Actor through the Apify MCP server | `python agent/langchain_agent.py` |
-| 🖥️ | [`app/streamlit_app.py`](app/streamlit_app.py): a point-and-click web app | `streamlit run app/streamlit_app.py` |
+| 🖥️ | [`app/streamlit_app.py`](app/streamlit_app.py): a point-and-click web app | [Open the app](https://treatment-effect-estimation-apify-resources-kunak-tech.streamlit.app/) or `streamlit run app/streamlit_app.py` |
 | 📄 | [`samples/sample_small.csv`](samples/sample_small.csv): 500 synthetic patients with a known effect | Prefill of the Actor |
 
 Everything uses your own [Apify account](https://console.apify.com/sign-up) and
@@ -131,6 +131,12 @@ runs plus the Claude API tokens.
 
 ## Streamlit app
 
+**Try it online:** [treatment-effect-estimation-apify-resources-kunak-tech.streamlit.app](https://treatment-effect-estimation-apify-resources-kunak-tech.streamlit.app/).
+Enter your [Apify API token](#get-your-apify-api-token) in the sidebar; runs are billed to your account.
+If the app has been idle, it shows a button to wake it up, which takes a few seconds.
+
+Or run it locally:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py
@@ -143,7 +149,7 @@ effects and how the effect changes with each numeric covariate, and lets you dow
 Uploaded CSVs are stored in a new key-value store in **your** Apify account (it expires with your plan's
 data retention), and the Actor runs there. The app does not keep your data or your token.
 
-**Deploy it for free** on [Streamlit Community Cloud](https://streamlit.io/cloud): sign in with GitHub,
+**Deploy your own copy for free** on [Streamlit Community Cloud](https://streamlit.io/cloud): sign in with GitHub,
 **Create app** → this repo, branch `main`, main file `app/streamlit_app.py`. Visitors enter their own
 Apify token. Do not set an `APIFY_TOKEN` secret on a public deployment: every visitor's runs would be
 billed to that account. Hugging Face Spaces (Streamlit SDK) is another free option.
