@@ -59,6 +59,8 @@ characteristics, such as patients aged 70 with a high baseline score. The Actor 
 you can see who benefits more, who benefits less and who may be harmed. In marketing this is **uplift
 modeling**: target the customers whose behavior the campaign changes, not those who would buy anyway.
 
+**Two frameworks.** Causal inference has two main languages. The [potential outcomes framework](https://en.wikipedia.org/wiki/Rubin_causal_model) (Neyman and Rubin) defines an effect as the difference between the outcomes a unit would have with and without the treatment. [Structural causal models](https://en.wikipedia.org/wiki/Causal_model) (Pearl) describe how variables cause each other with a [causal graph](https://en.wikipedia.org/wiki/Causal_graph), and use it to work out which variables must be adjusted for. This Actor works in the potential outcomes framework: it estimates the ATE and CATE assuming that the covariates you give it account for confounding. The two frameworks are compatible. If you draw a causal graph of your problem, the [backdoor criterion](https://en.wikipedia.org/wiki/Causal_model#Backdoor_adjustment) tells you which covariates to pass to the Actor, and tools such as [DAGitty](https://www.dagitty.net/) find them for you. For an overview of both, see [Pearl (2009)](https://projecteuclid.org/journals/statistics-surveys/volume-3/issue-none/Causal-inference-in-statistics-An-overview/10.1214/09-SS057.full).
+
 ## Use it from an AI agent (MCP)
 
 The Actor is a tool on Apify's hosted [MCP](#glossary) server. Any MCP client (Claude, Cursor, VS Code, your own
