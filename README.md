@@ -91,6 +91,14 @@ modeling**: target the customers whose behavior the campaign changes, not those 
 
 ## Use it from an AI agent (MCP)
 
+Ask an AI agent whether a program or a campaign worked, and it will write its own analysis on the spot.
+It may compare the treated group with the untreated one and call the difference the effect, or it may
+notice that the groups differ and adjust for it. Either way the analysis is improvised: it can be right
+or wrong, it can change from one run to the next, it rarely comes with a measure of uncertainty, and
+nobody reviews it. With this Actor as a tool, the agent hands the estimate to a fixed, documented method
+(doubly robust AIPW with cross-fitting) and gets back the same result for the same data, with a
+confidence interval and warnings, that it can report as is.
+
 The Actor is a tool on Apify's hosted [MCP](#glossary) server. Any MCP client (Claude, Cursor, VS Code, your own
 agent) can run it and read the results:
 
