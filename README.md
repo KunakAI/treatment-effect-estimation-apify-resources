@@ -197,6 +197,36 @@ treatment does not change another's outcome. In a randomized A/B test the first 
 Remove names and other direct identifiers before uploading data; you are responsible for having a legal
 basis to process it. Results are statistical estimates, not medical, financial or legal advice.
 
+## FAQ
+
+### My data already has the outcome. Why does the Actor need to train models?
+
+Because the outcome is not the effect. The effect for one unit is its outcome **with** the treatment minus
+its outcome **without** it, and each row shows only one of the two: a treated patient's outcome without
+treatment, or an untreated patient's outcome with it, is never observed (the
+[fundamental problem of causal inference](#what-is-a-treatment-effect-and-why-estimate-it)). No row
+contains its effect, so the effect has to be estimated.
+
+The models predict the missing outcome of each row from similar units in the other group. A plain
+difference between the averages of the two groups only works when the groups are comparable, as in a
+randomized A/B test. In the [sample data](#sample-data) it says the treatment raises symptoms by 2.14
+points, because sicker patients were treated more often; adjusted for age, sex and baseline symptoms, the
+estimate is a reduction of 2.60 points. The effect built into that synthetic data (about 2 points) is
+known only because the data was generated; with real data, it is not in any column.
+
+What the Actor adds: an effect adjusted for the differences between the groups, a confidence interval,
+the individual effect (CATE) of every row to see who benefits more, and warnings when groups are small or
+barely comparable. In a large randomized A/B test the plain difference already estimates the average
+effect well, and the Actor adds mainly the interval, some precision from the covariates and the individual
+effects. It makes the biggest difference with observational data, where someone chose who got the
+treatment.
+
+### Can it predict the outcome or the effect for new rows without an outcome?
+
+No. Each run estimates effects for the rows of the CSV it receives, and those rows need both the
+treatment and the outcome: rows with a missing outcome are dropped. The models are trained for that run
+and not kept.
+
 ## Glossary
 
 | Term | Meaning |
